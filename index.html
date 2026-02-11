@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sol Sublimaciones</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    width:100%;
+    overflow-x:hidden;
+    background:#ffffff;
+    font-family:'Montserrat', sans-serif;
+    color:#000;
+    position:relative;
+}
+
+/* CONTENEDOR GLOBAL PARA ANIMACIONES DE FONDO */
+#animation-container{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0; /* DETRÁS DE LOS TEXTOS */
+}
+
+/* CORAZONES LLUVIA */
+.heart{
+    position:absolute;
+    width:18px;
+    height:18px;
+    opacity:1;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+    from{ transform:translateY(0); }
+    to{ transform:translateY(var(--fall-distance)); }
+}
+
+/* EXPLOSIONES ALREDEDOR DEL TÍTULO SAN VALENTÍN */
+.explosion-heart{
+    position:absolute;
+    width:14px;
+    height:14px;
+    pointer-events:none;
+    animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+    from{
+        transform:translate(0,0) scale(0.5);
+        opacity:1;
+    }
+    to{
+        transform:translate(var(--x), var(--y)) scale(1);
+        opacity:0;
+    }
+}
+
+/* FUEGOS ARTIFICIALES MULTICOLOR */
+.firework{
+    position:absolute;
+    width:12px;
+    height:12px;
+    pointer-events:none;
+    animation: explode 1.2s ease-out forwards;
+}
+
+/* SECCIONES */
+section{
+    width:100%;
+    padding:60px 8%;
+    position:relative;
+    z-index:1;
+}
+
+/* HERO */
+.hero{
+    padding-top:5px; /* muy poco espacio arriba */
+    padding-bottom:20px;
+    text-align:center;
+}
+
+.title{
+    font-family:'Playfair Display', serif;
+    font-size:clamp(2.2rem, 6vw, 4rem);
+    letter-spacing:4px;
+    animation: cinematicTitle 5s ease-in-out infinite alternate;
+}
+
+@keyframes cinematicTitle{
+    0%{letter-spacing:4px;}
+    100%{letter-spacing:8px;}
+}
+
+.slogan{
+    margin-top:15px;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+    font-size:1.05rem;
+    font-weight:300;
+}
+
+/* SAN VALENTÍN */
+.valentin-wrapper{
+    text-align:center;
+    margin-top:10px; 
+    position:relative;
+}
+
+.valentin-title{
+    font-family:'Playfair Display', serif;
+    font-size:clamp(2rem,5vw,2.8rem);
+    animation: valentinAnim 4s ease-in-out infinite alternate;
+    position:relative;
+}
+
+@keyframes valentinAnim{
+    0%{transform:translateY(0px);}
+    100%{transform:translateY(-8px);}
+}
+
+/* CATÁLOGO */
+.section-title{
+    font-family:'Playfair Display', serif;
+    font-size:clamp(1.8rem,4vw,2.5rem);
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    padding:25px 15px;
+    text-align:center;
+}
+
+.card h3{
+    font-family:'Playfair Display', serif;
+    font-size:1.4rem;
+    margin-bottom:10px;
+}
+
+.price{
+    margin-top:10px;
+    font-weight:600;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px 20px;
+    font-size:0.9rem;
+    letter-spacing:2px;
+    position:relative;
+    z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<div id="animation-container"></div>
+
+<section class="hero">
+    <h1 class="title">Sol Sublimaciones</h1>
+    <p class="slogan">
+        Transformamos emociones en arte tangible. Cada detalle es una historia que perdura.
+    </p>
+
+    <div class="valentin-wrapper">
+        <h2 class="valentin-title">
+            Personaliza un regalo para San Valentín
+        </h2>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Nuestro Catálogo</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Remeras Personalizadas</h3>
+            <p>Diseños exclusivos con sublimado de alta definición y durabilidad premium.</p>
+            <div class="price">70.000 Gs.</div>
+        </div>
+
+        <div class="card">
+            <h3>Cuadros Sublimados</h3>
+            <p>Arte moderno y elegante para transformar cualquier espacio con identidad.</p>
+            <div class="price">60.000 Gs.</div>
+        </div>
+
+        <div class="card">
+            <h3>Tazas Personalizadas</h3>
+            <p>Detalles únicos para convertir momentos simples en recuerdos eternos.</p>
+            <div class="price">30.000 Gs.</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+2025 © Sol Sublimaciones S.A.
+</footer>
+
+<script>
+const animationContainer = document.getElementById('animation-container');
+const title = document.querySelector('.title');
+const valentin = document.querySelector('.valentin-title');
+const catalogSection = document.querySelector('.section-title');
+
+/* LLUVIA DE CORAZONES DESDE EL TÍTULO DE LA TIENDA HASTA EL FOOTER */
+function createHeart(){
+    const heart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    heart.setAttribute("viewBox","0 0 24 24");
+    heart.classList.add("heart");
+
+    const pageHeight = document.body.scrollHeight;
+    const titleRect = title.getBoundingClientRect();
+    const startY = window.scrollY + titleRect.bottom + 1;
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = startY + "px";
+    heart.style.setProperty('--fall-distance', (pageHeight - startY) + "px");
+    heart.style.animationDuration = (12 + Math.random() * 5) + "s";
+
+    const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+    path.setAttribute("d","M12 21s-8-4.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-8 11-8 11z");
+    path.setAttribute("fill","#000"); // CORAZÓN COMPLETAMENTE NEGRO
+
+    heart.appendChild(path);
+    animationContainer.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },15000);
+}
+setInterval(createHeart,1200); // moderado
+
+/* EXPLOSIONES DE CORAZONES ALREDEDOR DEL TÍTULO SAN VALENTÍN */
+function explodeHeartsAroundTitle(){
+    const rect = valentin.getBoundingClientRect();
+    const centerX = rect.left + rect.width/2 + window.scrollX;
+    const centerY = rect.top + rect.height/2 + window.scrollY;
+
+    for(let i=0;i<6;i++){ 
+        const angle = Math.random()*360;
+        const distance = 30 + Math.random()*20;
+        const x = Math.cos(angle*Math.PI/180)*distance;
+        const y = Math.sin(angle*Math.PI/180)*distance;
+
+        const heart = document.createElementNS("http://www.w3.org/2000/svg","svg");
+        heart.setAttribute("viewBox","0 0 24 24");
+        heart.classList.add("explosion-heart");
+
+        heart.style.left = centerX + "px";
+        heart.style.top = centerY + "px";
+        heart.style.setProperty('--x', x+"px");
+        heart.style.setProperty('--y', y+"px");
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+        path.setAttribute("d","M12 21s-8-4.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-8 11-8 11z");
+        path.setAttribute("fill","#000"); // CORAZÓN NEGRO
+
+        heart.appendChild(path);
+        animationContainer.appendChild(heart);
+
+        setTimeout(()=>{ heart.remove(); },1200);
+    }
+}
+setInterval(explodeHeartsAroundTitle,1200);
+
+/* FUEGOS ARTIFICIALES MULTICOLOR EN EL FONDO (ROJO, AMARILLO, LILA) */
+function explodeFireworksBackground(){
+    const titleRect = title.getBoundingClientRect();
+    const catalogRect = catalogSection.getBoundingClientRect();
+
+    const minY = window.scrollY + titleRect.bottom + 1;
+    const maxY = window.scrollY + catalogRect.top;
+
+    const centerX = Math.random()*window.innerWidth;
+    const centerY = minY + Math.random()*(maxY - minY);
+
+    for(let i=0;i<8;i++){ // un poco más de partículas que antes
+        const colors = ["#FF0000","#FFD700","#A020F0"];
+        const color = colors[Math.floor(Math.random()*colors.length)];
+
+        const firework = document.createElementNS("http://www.w3.org/2000/svg","svg");
+        firework.setAttribute("viewBox","0 0 24 24");
+        firework.classList.add("firework");
+
+        firework.style.left = centerX + "px";
+        firework.style.top = centerY + "px";
+
+        const angle = Math.random()*360;
+        const distance = 60 + Math.random()*40;
+        const x = Math.cos(angle*Math.PI/180)*distance;
+        const y = Math.sin(angle*Math.PI/180)*distance;
+
+        firework.style.setProperty('--x',x+"px");
+        firework.style.setProperty('--y',y+"px");
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+        // mini flor/corazón
+        path.setAttribute("d","M12 21s-8-4.5-8-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-8 11-8 11z");
+        path.setAttribute("fill",color);
+
+        firework.appendChild(path);
+        animationContainer.appendChild(firework);
+
+        setTimeout(()=>{ firework.remove(); },1200);
+    }
+}
+setInterval(explodeFireworksBackground,1500); // velocidad moderada
+</script>
+
+</body>
+</html>
